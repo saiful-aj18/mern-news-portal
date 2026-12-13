@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../services/api";
 import NewsCard from "../components/NewsCard";
+import { optimizeImageUrl } from "../utils/image";
 
 function Home() {
   const [news, setNews] = useState([]);
@@ -72,8 +73,12 @@ function Home() {
               >
                 <div className="overflow-hidden bg-stone-200">
                   <img
-                    src={featuredNews.image}
+                    src={optimizeImageUrl(featuredNews.image, 1200)}
                     alt={featuredNews.title}
+                    fetchPriority="high"
+                    decoding="async"
+                    width={1200}
+                    height={675}
                     className="aspect-[16/10] w-full object-cover transition duration-300 group-hover:scale-[1.01] sm:aspect-[16/9]"
                   />
                 </div>
@@ -115,8 +120,12 @@ function Home() {
                   className="group grid grid-cols-[110px_1fr] gap-4 border-b border-stone-200 pb-5 sm:grid-cols-[130px_1fr] lg:grid-cols-[120px_1fr]"
                 >
                   <img
-                    src={item.image}
+                    src={optimizeImageUrl(item.image, 300)}
                     alt={item.title}
+                    loading="lazy"
+                    decoding="async"
+                    width={300}
+                    height={300}
                     className="aspect-square w-full object-cover"
                   />
 

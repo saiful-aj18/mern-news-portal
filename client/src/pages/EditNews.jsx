@@ -8,9 +8,11 @@ import {
   Save,
   LoaderCircle,
   Type,
+  Upload,
 } from "lucide-react";
 
 import api from "../services/api";
+import { uploadImage } from "../services/upload";
 
 const categories = [
   "Politics",
@@ -37,6 +39,7 @@ function EditNews() {
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
   const [error, setError] = useState("");
 
@@ -71,6 +74,26 @@ function EditNews() {
       ...prev,
       [e.target.name]: e.target.value,
     }));
+  };
+
+  const handleImageFile = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setUploading(true);
+    setError("");
+
+    try {
+      const url = await uploadImage(file);
+      setFormData((prev) => ({ ...prev, image: url }));
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+          "Image upload failed. Try pasting an image URL instead."
+      );
+    } finally {
+      setUploading(false);
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -240,13 +263,33 @@ function EditNews() {
             <div className="grid gap-6 md:grid-cols-2">
               <div>
                 <label
-                  htmlFor="image"
+                  htmlFor="image-file"
                   className="mb-2 block text-xs font-bold uppercase tracking-wide text-stone-600"
                 >
-                  Image URL
+                  News Image
                 </label>
 
-                <div className="relative">
+                <label
+                  htmlFor="image-file"
+                  className="flex cursor-pointer items-center justify-center gap-2 border border-dashed border-stone-300 bg-stone-50 px-3 py-3.5 text-sm font-bold text-stone-600 transition hover:border-red-600 hover:text-red-600"
+                >
+                  <Upload size={17} />
+                  {uploading ? "Uploading..." : "Upload an image"}
+                </label>
+
+                <input
+                  id="image-file"
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImageFile}
+                  className="hidden"
+                />
+
+                <p className="mt-2 text-[11px] text-stone-400">
+                  JPG, PNG or WebP, up to 5 MB. Stored on Cloudinary.
+                </p>
+
+                <div className="relative mt-3">
                   <Image
                     size={17}
                     className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400"
@@ -258,7 +301,7 @@ function EditNews() {
                     type="url"
                     value={formData.image}
                     onChange={handleChange}
-                    placeholder="https://example.com/image.jpg"
+                    placeholder="Or paste an image URL"
                     className="w-full border border-stone-300 bg-white py-3.5 pl-10 pr-3 text-sm text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-red-600"
                   />
                 </div>
@@ -368,7 +411,7 @@ function EditNews() {
 
               <button
                 type="submit"
-                disabled={saving}
+                disabled={saving || uploading}
                 className="inline-flex items-center justify-center gap-2 bg-cyan-900 px-5 py-3 text-sm font-bold text-white transition hover:bg-cyan-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {saving ? (

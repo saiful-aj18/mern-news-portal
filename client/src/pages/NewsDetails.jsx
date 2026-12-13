@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import api from "../services/api";
+import { optimizeImageUrl } from "../utils/image";
 
 function NewsDetails() {
   const { id } = useParams();
@@ -126,6 +127,10 @@ function NewsDetails() {
               <img
                 src={news.author.photoURL}
                 alt={news.author.name}
+                loading="lazy"
+                decoding="async"
+                width={40}
+                height={40}
                 className="h-10 w-10 rounded-full border border-stone-200 object-cover"
               />
             ) : (
@@ -152,8 +157,12 @@ function NewsDetails() {
           {/* Image */}
           <div className="overflow-hidden bg-stone-100">
             <img
-              src={news.image}
+              src={optimizeImageUrl(news.image, 1200)}
               alt={news.title}
+              fetchPriority="high"
+              decoding="async"
+              width={1200}
+              height={675}
               className="max-h-[560px] w-full object-cover"
             />
           </div>

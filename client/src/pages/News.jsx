@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 
 import api from "../services/api";
+import { optimizeImageUrl } from "../utils/image";
 
 const categories = [
   "All",
@@ -169,8 +170,12 @@ function News() {
                 >
                   <Link to={`/news/${item._id}`}>
                     <img
-                      src={item.image}
+                      src={optimizeImageUrl(item.image, 800)}
                       alt={item.title}
+                      loading="lazy"
+                      decoding="async"
+                      width={800}
+                      height={500}
                       className="aspect-[16/10] w-full object-cover"
                     />
                   </Link>
