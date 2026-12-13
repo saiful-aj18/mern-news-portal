@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { optimizeImageUrl } from "../utils/image";
 
 function NewsCard({ news }) {
   return (
@@ -6,8 +7,12 @@ function NewsCard({ news }) {
       {/* Image */}
       <Link to={`/news/${news._id}`} className="block overflow-hidden">
         <img
-          src={news.image}
+          src={optimizeImageUrl(news.image, 800)}
           alt={news.title}
+          loading="lazy"
+          decoding="async"
+          width={800}
+          height={500}
           className="aspect-[16/10] w-full object-cover transition duration-300 group-hover:scale-[1.02]"
         />
       </Link>
