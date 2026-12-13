@@ -1,0 +1,17 @@
+name: Keep Render backend awake
+
+# Render's free tier sleeps after ~15 min idle, so the first visitor after
+# a quiet period waits 15-60s for the API to wake up. Pinging every 10 min
+# keeps the instance warm. Free tier allows ~750h/month; one always-on
+# service uses ~720h, so this stays inside the free allowance.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render backend
+        run: curl --fail --silent --show-error --max-time 90 --retry 1 https://mern-news-portal-1-lwmx.onrender.com/
