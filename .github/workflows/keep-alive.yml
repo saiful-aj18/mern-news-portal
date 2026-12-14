@@ -14,4 +14,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Ping Render backend
-        run: curl --fail --silent --show-error --max-time 90 --retry 1 https://mern-news-portal-1-lwmx.onrender.com/
+        run: curl --fail --silent --show-error --max-time 90 --retry 1 https://mern-news-portal-5yfl.onrender.com/
